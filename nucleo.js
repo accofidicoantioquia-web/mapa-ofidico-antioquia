@@ -251,16 +251,17 @@
       casos[k] = datos.casos[k];
     });
     var keyOf = function (i) { return efectiva[i] || (POLIGONOS[i][0] + '|' + POLIGONOS[i][3]); };
-    var enCorredor = {}, paresMapa = 0, paresTodos = 0, pares = [];
+    var enCorredor = {}, paresTodos = 0, pares = [], vistos = {};
     COLIND.forEach(function (pr) {
       var a = pr[0], b = pr[1], ka = keyOf(a), kb = keyOf(b);
       if (EXCL[ka] || EXCL[kb]) return;
       if (ka.split('|')[0] === kb.split('|')[0]) return;                       // mismo municipio (oficial): no es frontera
       if (!(datos.casos[ka] > 0 && datos.casos[kb] > 0)) return;
-      paresTodos++;                                           // convención del manuscrito: todos los polígonos
-      pares.push([a, b]);
-      if (POLIGONOS[a][4] === 1 && POLIGONOS[b][4] === 1) { paresMapa++; enCorredor[ka] = 1; enCorredor[kb] = 1; }   // convención del mapa
+      var par = ka < kb ? ka + '~' + kb : kb + '~' + ka;                       // cada vereda cuenta una sola vez, aunque tenga varios polígonos
+      if (vistos[par]) return;
+      vistos[par] = 1; paresTodos++; pares.push([a, b]); enCorredor[ka] = 1; enCorredor[kb] = 1;
     });
+    var paresMapa = paresTodos;
     // Capas permanentes del mapa: veredas en corredor (colindan con una vereda de otro municipio y hay casos a ambos lados) y resguardos.
     // Las demás veredas y las zonas urbanas se ven solo desde el recuadro «Novedades».
     var feats = [];
