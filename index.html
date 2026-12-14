@@ -15,6 +15,7 @@
   }
   .panel-title h1 { margin:0; font-size:16px; color:#1B5E20; }
   .panel-title p { margin:4px 0 0; font-size:12px; color:#444; }
+  .panel-title .un-renglon { white-space:nowrap; }   /* el nombre de la Secretaría no se parte en dos renglones */
   .legend {
     background:rgba(255,255,255,0.95); padding:10px 14px; border-radius:8px;
     box-shadow:0 2px 8px rgba(0,0,0,0.25); font-size:12px; line-height:1.6; color:#333;
@@ -83,6 +84,7 @@
   .nov li button { display:flex; justify-content:space-between; width:100%; border:0; background:none; font:inherit; color:#1a4f8b; cursor:pointer; padding:2px 0; text-align:left; gap:6px; }
   .nov li button:hover { text-decoration:underline; }
   @media (max-width:600px) {
+    .panel-title .un-renglon { white-space:normal; }   /* en celular sí puede partirse, para que no se salga del recuadro */
     .nov-btn .s, .nov-btn .largo { display:none; }
     .nov-btn { padding:6px 8px; max-width:76px; }
     .nov-btn .fila { flex-direction:column; gap:3px; }
@@ -96,7 +98,7 @@
 <div id="map"></div>
 <div class="panel-title">
   <h1 id="titulo">Georreferenciación de accidentes ofídicos a nivel veredal &mdash; Antioquia</h1>
-  <p>Esta herramienta es gestionada por el Programa de Zoonosis y Vigilancia Epidemiológica de Eventos de Interés en Salud Pública (Zoonosis), de la Secretaría de Salud e Inclusión Social de la Gobernación de Antioquia, Colombia.</p>
+  <p>Esta herramienta es gestionada por el Programa de Zoonosis y Vigilancia Epidemiológica de Eventos de Interés en Salud Pública (Zoonosis), de la <span class="un-renglon">Secretaría de Salud e Inclusión Social de la Gobernación de Antioquia, Colombia.</span></p>
 </div>
 <div id="errorbox"></div>
 
