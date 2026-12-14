@@ -182,10 +182,15 @@ map.on('mousemove', function (e) {
   if (panel) panel.innerHTML = 'Lat: ' + e.latlng.lat.toFixed(5) + ' &nbsp; Lon: ' + e.latlng.lng.toFixed(5);
 });
 
+// Autoría de la herramienta: fija. No editar.
+var AUTORIA = ['<b>Andy Cano-Botero</b>', 'Practicante de Excelencia, 2026-II', 'Secretaría de Salud e Inclusión Social', 'Gobernación de Antioquia'];
 var credit = L.control({ position: 'topright' });
 credit.onAdd = function () {
   var d = L.DomUtil.create('div', 'credit-panel');
-  var lineas = DATOS.credito || ['<b>Andy Cano-Botero</b>', 'Practicante de Excelencia, 2026-II', 'Secretaría de Salud e Inclusión Social', 'Gobernación de Antioquia'];
+  // Créditos de AUTORÍA de la herramienta (creada por Andy Cano-Botero, practicante de excelencia 2026-II).
+  // Son permanentes: no dependen de datos.js ni de la base maestra, y no se cambian al traspasar
+  // ni al actualizar el mapa. Reconocen la creación de la herramienta, no su actualización.
+  var lineas = AUTORIA;
   d.innerHTML = lineas.join('<br>') + (DATOS.corte ? '<br>Datos al corte: ' + esc(DATOS.corte) : '') + (fechaTxt ? '<br>Informaci&oacute;n hasta el ' + esc(fechaTxt) : '');
   return d;
 };
